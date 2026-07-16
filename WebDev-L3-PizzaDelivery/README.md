@@ -14,7 +14,8 @@ Work in progress. Current state:
 - [x] Project scaffolding (`backend/`)
 - [x] MongoDB models: `User`, `Pizza`, `Inventory`, `Order`
 - [x] Auth: register, login, JWT, forgot/reset password, `/me`
-- [ ] Pizza dashboard + custom builder endpoints
+- [x] Pizza dashboard + custom builder ingredient endpoints (`/api/pizzas`, `/api/inventory/options`)
+- [x] Seed script for demo pizzas + inventory (`npm run seed`)
 - [ ] Order creation + Razorpay checkout (test mode)
 - [ ] Real-time order status tracking
 - [ ] Admin: inventory dashboard, order management
@@ -43,6 +44,7 @@ WebDev-L3-PizzaDelivery/
 cd backend
 npm install
 cp .env.example .env   # fill in your own values
+npm run seed            # populates demo pizzas + inventory
 npm run dev
 ```
 
@@ -60,3 +62,5 @@ credentials, Razorpay test keys, client URL).
 | POST   | `/api/auth/forgot-password`       | Public   | Send password reset email     |
 | PUT    | `/api/auth/reset-password/:token` | Public   | Reset password with token     |
 | GET    | `/api/auth/me`                    | Required | Get current user profile      |
+| GET    | `/api/pizzas`                     | Required | List available pizza varieties |
+| GET    | `/api/inventory/options`          | Required | Builder ingredients grouped by category |
