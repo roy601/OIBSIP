@@ -1,0 +1,62 @@
+# Pizza Delivery Full-Stack Application
+
+**Track:** Web Development & Designing — Level 3
+**Stack:** React.js (frontend), Node.js + Express.js (backend), MongoDB, Razorpay (test mode)
+
+A full-stack pizza ordering and inventory management platform with separate
+User and Admin roles, a custom pizza builder, real-time order status
+tracking, and automated low-stock email alerts.
+
+## Status
+
+Work in progress. Current state:
+
+- [x] Project scaffolding (`backend/`)
+- [x] MongoDB models: `User`, `Pizza`, `Inventory`, `Order`
+- [x] Auth: register, login, JWT, forgot/reset password, `/me`
+- [ ] Pizza dashboard + custom builder endpoints
+- [ ] Order creation + Razorpay checkout (test mode)
+- [ ] Real-time order status tracking
+- [ ] Admin: inventory dashboard, order management
+- [ ] node-cron low-stock email alerts
+- [ ] React frontend
+- [ ] Demo video
+
+## Project Structure
+
+```
+WebDev-L3-PizzaDelivery/
+├── backend/
+│   ├── config/        # DB connection
+│   ├── jobs/          # node-cron scheduled jobs
+│   ├── middleware/     # JWT auth middleware
+│   ├── models/         # Mongoose schemas
+│   ├── routes/         # Express route handlers
+│   ├── utils/          # Token signing, email sending
+│   └── server.js
+└── frontend/            # (coming soon)
+```
+
+## Backend Setup
+
+```bash
+cd backend
+npm install
+cp .env.example .env   # fill in your own values
+npm run dev
+```
+
+### Environment variables
+
+See `backend/.env.example` for the full list (Mongo URI, JWT secret, email
+credentials, Razorpay test keys, client URL).
+
+## API Endpoints (so far)
+
+| Method | Endpoint                          | Auth     | Description                  |
+|--------|------------------------------------|----------|-------------------------------|
+| POST   | `/api/auth/register`              | Public   | Create a new user account     |
+| POST   | `/api/auth/login`                 | Public   | Log in, returns JWT           |
+| POST   | `/api/auth/forgot-password`       | Public   | Send password reset email     |
+| PUT    | `/api/auth/reset-password/:token` | Public   | Reset password with token     |
+| GET    | `/api/auth/me`                    | Required | Get current user profile      |
