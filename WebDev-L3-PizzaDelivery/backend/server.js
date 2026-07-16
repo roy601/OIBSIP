@@ -31,8 +31,9 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ message: err.message || 'Internal server error' });
+  console.error(err.stack || err);
+  const statusCode = err.statusCode || 500;
+  res.status(statusCode).json({ message: err.message || 'Internal server error' });
 });
 
 require('./jobs/stockAlert');

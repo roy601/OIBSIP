@@ -16,9 +16,9 @@ Work in progress. Current state:
 - [x] Auth: register, login, JWT, forgot/reset password, `/me`
 - [x] Pizza dashboard + custom builder ingredient endpoints (`/api/pizzas`, `/api/inventory/options`)
 - [x] Seed script for demo pizzas + inventory (`npm run seed`)
-- [ ] Order creation + Razorpay checkout (test mode)
-- [ ] Real-time order status tracking
-- [ ] Admin: inventory dashboard, order management
+- [x] Order creation + Razorpay checkout (test mode) — checkout, payment verification, stock decrement
+- [x] Order status endpoints for dashboard polling (`/api/orders/my`, `/api/orders/:id`)
+- [ ] Admin: inventory dashboard, order management, order status updates
 - [ ] node-cron low-stock email alerts
 - [ ] React frontend
 - [ ] Demo video
@@ -64,3 +64,7 @@ credentials, Razorpay test keys, client URL).
 | GET    | `/api/auth/me`                    | Required | Get current user profile      |
 | GET    | `/api/pizzas`                     | Required | List available pizza varieties |
 | GET    | `/api/inventory/options`          | Required | Builder ingredients grouped by category |
+| POST   | `/api/orders/checkout`            | Required | Validate builder selection, create Razorpay order |
+| POST   | `/api/orders/verify-payment`      | Required | Verify Razorpay signature, mark paid, decrement stock |
+| GET    | `/api/orders/my`                  | Required | List the logged-in user's orders |
+| GET    | `/api/orders/:id`                 | Required | Get single order (for status polling) |
