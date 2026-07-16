@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 
 const Pizza = require('../models/Pizza');
 const Inventory = require('../models/Inventory');
+const User = require('../models/User');
 
 const pizzas = [
   { name: 'Margherita', description: 'Classic tomato, mozzarella, and basil', basePrice: 199 },
@@ -55,6 +56,24 @@ const seed = async () => {
   await Inventory.insertMany(inventory);
 
   console.log(`Seeded ${pizzas.length} pizzas and ${inventory.length} inventory items.`);
+
+  // Admin accounts are never created via /api/auth/register — this seed
+  // script (or a direct DB promotion) is the only way one gets made.
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMe123';
+
+  const existingAdmin = await User.findOne({ email: adminEmail });
+  if (!existingAdmin) {
+    await User.create({ name: 'Admin', email: adminEmail, password: adminPassword, role: 'admin' });
+    console.log(`Created admin user: ${adminEmail}`);
+  } else if (existingAdmin.role !== 'admin') {
+    existingAdmin.role = 'admin';
+    await existingAdmin.save();
+    console.log(`Promoted existing user to admin: ${adminEmail}`);
+  } else {
+    console.log(`Admin user already exists: ${adminEmail}`);
+  }
+
   await mongoose.disconnect();
   process.exit(0);
 };

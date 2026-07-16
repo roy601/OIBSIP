@@ -18,8 +18,8 @@ Work in progress. Current state:
 - [x] Seed script for demo pizzas + inventory (`npm run seed`)
 - [x] Order creation + Razorpay checkout (test mode) — checkout, payment verification, stock decrement
 - [x] Order status endpoints for dashboard polling (`/api/orders/my`, `/api/orders/:id`)
-- [ ] Admin: inventory dashboard, order management, order status updates
-- [ ] node-cron low-stock email alerts
+- [x] Admin: inventory dashboard, manual stock updates, order management, order status updates
+- [x] node-cron low-stock email alerts (every 30 min, configurable)
 - [ ] React frontend
 - [ ] Demo video
 
@@ -68,3 +68,15 @@ credentials, Razorpay test keys, client URL).
 | POST   | `/api/orders/verify-payment`      | Required | Verify Razorpay signature, mark paid, decrement stock |
 | GET    | `/api/orders/my`                  | Required | List the logged-in user's orders |
 | GET    | `/api/orders/:id`                 | Required | Get single order (for status polling) |
+| GET    | `/api/admin/inventory`            | Admin    | List all inventory items |
+| PATCH  | `/api/admin/inventory/:id`        | Admin    | Manually set an item's stock |
+| GET    | `/api/admin/orders`               | Admin    | List all orders (all users) |
+| PATCH  | `/api/admin/orders/:id/status`    | Admin    | Update an order's status |
+
+### Admin access
+
+Admin accounts are never created through public `/api/auth/register` — the
+only way one exists is via `npm run seed`, which creates (or promotes) the
+user at `ADMIN_EMAIL`/`ADMIN_PASSWORD` from your `.env`. Log in through the
+normal `/api/auth/login` endpoint; the response's `role` field determines
+whether the frontend routes you to the user or admin dashboard.
